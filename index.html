@@ -92,7 +92,11 @@
     }
    }
   ]
- }
+ },
+ "sameAs": [
+  "https://www.instagram.com/c.o.l.u.m.b.u.s",
+  "https://www.tiktok.com/@columbusmusic"
+ ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -220,6 +224,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 <style>
 #signature{background:var(--bg)}
 #signature .chips{margin-top:22px}
+.follow{margin:10px 0 0;color:var(--mute);font-size:15px}.follow a{color:var(--gold2)}
 .trks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:18px}
 .trk{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .trk .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(220,170,72,.12)}
@@ -237,6 +242,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 <section class="band" id="signature"><div class="wrap">
   <h2>Signature songs</h2>
   <p class="lead">Songs Columbus Music has ready to play at your event. Tap Add to put any of them in your song requests.</p>
+  <p class="follow">Watch Columbus perform on <a href="https://www.instagram.com/c.o.l.u.m.b.u.s" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.tiktok.com/@columbusmusic" target="_blank" rel="noopener">TikTok</a>.</p>
   <div class="chips" id="trkFilter" role="group" aria-label="Filter songs by style">
     <label class="chip"><input type="radio" name="trkf" value="all" checked><span>All songs</span></label>
     <label class="chip"><input type="radio" name="trkf" value="jazz"><span>Smooth jazz</span></label>
@@ -504,11 +510,17 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 footer .brand{margin:0}
 footer p{margin:4px 0}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font:500 14px/1.2 var(--text)}
+.social a span{color:var(--mute)}
+.social a svg{width:14px;height:14px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.social a:hover{border-color:var(--gold)}
 </style>
 <footer class="band"><div class="wrap">
   <div>
     <a class="brand" href="#top"><img src="logo.jpg" alt="Columbus Music logo" width="44" height="44">Columbus Music</a>
     <p>Live saxophone · Sound &amp; PA · Live streaming · Podcast kit hire</p>
+    <div class="social"><a href="https://www.instagram.com/c.o.l.u.m.b.u.s" target="_blank" rel="noopener me">Instagram <span>@c.o.l.u.m.b.u.s</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><a href="https://www.tiktok.com/@columbusmusic" target="_blank" rel="noopener me">TikTok <span>@columbusmusic</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
   </div>
   <div>
     <p>WhatsApp: <span id="ftWa"><a href="https://wa.me/256787744279" target="_blank" rel="noopener">+256 787 744 279</a></span></p>
