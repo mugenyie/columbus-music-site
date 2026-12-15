@@ -121,6 +121,11 @@ a{color:var(--gold2);text-decoration:none}img,video{max-width:100%;display:block
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 .lead{color:var(--mute);font-size:clamp(17px,.3vw + 16px,18px);max-width:62ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* scrollbars: slim gold handle on a clear track */
+@supports not selector(::-webkit-scrollbar){html,#ccList{scrollbar-width:thin;scrollbar-color:rgba(220,170,72,.6) transparent}}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:999px;background:linear-gradient(180deg,rgba(247,224,163,.7),rgba(220,170,72,.7) 55%,rgba(156,108,27,.7)) padding-box}
+::-webkit-scrollbar-thumb:hover{border-width:2px;background:linear-gradient(180deg,#f7e0a3,#dcaa48 55%,#9c6c1b) padding-box}
 </style>
 </head>
 <body>
