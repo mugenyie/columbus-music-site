@@ -72,6 +72,15 @@ def test_intro_video_is_iphone_safe():
     assert b"soun" not in data[: data.find(b"mdat")], "the intro should have no sound track"
 
 
+def test_intro_video_is_served_in_pieces():
+    """Cloudflare's static hosting can't send part of a file; iPhones need that to play video.
+    Videos must live in media/, where functions/media/[[path]].js handles it."""
+    assert intro_video_path().parent.name == "media", "keep the intro video in the media/ folder"
+    fn = (SITE / "functions" / "media" / "[[path]].js").read_text()
+    for must in ("206", "Content-Range", "Accept-Ranges", "env.ASSETS.fetch"):
+        assert must in fn, f"the media function no longer handles {must}"
+
+
 def test_intro_video_is_light():
     size_kb = intro_video_path().stat().st_size / 1024
     assert size_kb < 500, f"intro video is {size_kb:.0f} KB; keep it under 500 KB for mobile data"

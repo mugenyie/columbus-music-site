@@ -21,3 +21,20 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Run tests
         run: pytest tests -q
+
+  live:
+    # After every change to main: wait for Cloudflare to publish, then check the real website.
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tests/requirements.txt
+      - name: Check the live site
+        env:
+          BASE_URL: https://columbusmusic.pages.dev
+        run: pytest tests/test_live.py -q

@@ -182,7 +182,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
     <small>Pick your theme, your music and your time.</small>
   </div>
   <div class="reel" id="reel">
-    <video id="vid" src="intro-v3.mp4" muted playsinline autoplay preload="auto" aria-label="Columbus Music logo animation"></video>
+    <video id="vid" src="media/intro-v3.mp4" muted playsinline autoplay preload="auto" aria-label="Columbus Music logo animation"></video>
     <button class="replay" type="button" id="replay" data-mode="replay" aria-label="Replay intro" title="Replay intro" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.2v13.6L18.5 12z"/></svg></button>
   </div>
 </div></section>
@@ -601,7 +601,7 @@ footer p{margin:4px 0}
   // video: replay on tap, respect reduced motion
   const vid = $('vid'), rp = $('replay');
   const mode = m => { rp.dataset.mode = m; const l = m === 'play' ? 'Play intro' : 'Replay intro'; rp.setAttribute('aria-label', l); rp.title = l; };
-  const still = () => { vid.poster = 'intro-v3.jpg'; mode('play'); rp.hidden = false; };
+  const still = () => { vid.poster = 'media/intro-v3.jpg'; mode('play'); rp.hidden = false; };
   const playIntro = () => {
     rp.hidden = true; vid.currentTime = 0;
     const p = vid.play(); if (p) p.catch(() => still());

@@ -9,8 +9,9 @@ Live site: https://columbusmusic.pages.dev
 | File | What it is |
 |---|---|
 | `index.html` | The whole site: layout, styles, packages, signature songs and booking form |
-| `intro-v3.mp4` | Logo reveal intro at the top of the page (rename it, e.g. to `intro-v4.mp4`, whenever you replace it, so phones fetch the new one) |
-| `intro-v3.jpg` | Still of the finished logo, shown when a phone blocks autoplay |
+| `media/intro-v3.mp4` | Logo reveal intro at the top of the page (rename it, e.g. to `intro-v4.mp4`, whenever you replace it, so phones fetch the new one) |
+| `media/intro-v3.jpg` | Still of the finished logo, shown when a phone blocks autoplay |
+| `functions/media/[[path]].js` | Sends files in `media/` in pieces when asked. iPhones need this to play the video: keep videos in `media/` |
 | `logo.jpg` | Logo used in the header and footer |
 | `og.jpg` | Preview image shown when the link is shared on WhatsApp, Facebook etc. |
 | `favicon-32.png`, `apple-touch-icon.png` | Browser tab and phone home-screen icons |
@@ -58,4 +59,4 @@ python -m playwright install chromium
 pytest tests
 ```
 
-To check the live site instead of the files here: `BASE_URL=https://columbusmusic.pages.dev pytest tests`.
+After every change, GitHub also checks the live site (`tests/test_live.py`): that Cloudflare published the new version, and that the intro video is served in pieces, which iPhones need to play it. To run that yourself: `BASE_URL=https://columbusmusic.pages.dev pytest tests/test_live.py`.
