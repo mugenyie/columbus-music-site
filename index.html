@@ -143,6 +143,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .hero small{display:block;margin-top:18px;color:var(--mute);font-size:14px}
 .reel{position:relative;cursor:pointer;margin-right:calc(-1*max(5vw,16px))}
 .reel video{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg)}
+.reel video::-webkit-media-controls,.reel video::-webkit-media-controls-start-playback-button,.reel video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
 .replay{position:absolute;right:5%;bottom:6%;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,213,140,.28);background:radial-gradient(circle at 32% 28%,rgba(243,213,140,.14),rgba(11,10,8,.42) 72%);color:rgba(243,213,140,.78);box-shadow:0 0 0 6px rgba(220,170,72,.06),0 0 0 12px rgba(220,170,72,.03),inset 0 1px 0 rgba(255,255,255,.08);cursor:pointer;opacity:.9;animation:fade .6s ease both;transition:opacity .2s ease,color .2s ease,border-color .2s ease}
 .replay svg{width:18px;height:18px;margin-left:2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .replay:hover{opacity:1;color:var(--gold2);border-color:rgba(243,213,140,.5)}
@@ -549,8 +550,22 @@ footer p{margin:4px 0}
     const p = vid.play(); if (p) p.catch(() => still());
   };
   vid.addEventListener('ended', () => { mode('replay'); rp.hidden = false; });
+  // iPhone: make sure the browser sees a silent, inline video before asking it to play
+  vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.setAttribute('webkit-playsinline', '');
+  let started = false;
+  const hasStarted = () => started || !vid.paused || vid.ended || vid.currentTime > 0;
+  vid.addEventListener('playing', () => { started = true; rp.hidden = true; });
+  const autoStart = () => { if (hasStarted()) return; const p = vid.play(); if (p) p.catch(() => still()); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); still(); }
-  else { const p = vid.play(); if (p) p.catch(() => still()); }
+  else {
+    autoStart();
+    vid.addEventListener('canplay', autoStart, { once: true });
+    // Low Power Mode or in-app browsers block autoplay: start the intro on the visitor's first tap instead
+    const onFirstTap = () => { if (!hasStarted()) autoStart(); };
+    document.addEventListener('touchend', onFirstTap, { once: true, passive: true });
+    document.addEventListener('click', onFirstTap, { once: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) autoStart(); });
+  }
   $('reel').addEventListener('click', e => { if (vid.paused || vid.ended || e.target.closest('#replay')) playIntro(); });
 
   // song requests: rows of title + moment
