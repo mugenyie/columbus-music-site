@@ -110,7 +110,9 @@ h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;color:var(--ink)}
 h1{line-height:1.1;letter-spacing:-.035em}
 h2{font-size:clamp(30px,1.6vw + 24px,40px);line-height:1.15;letter-spacing:-.035em}
 h3{line-height:1.25;letter-spacing:-.02em}
-a{color:var(--gold2)}img,video{max-width:100%;display:block}
+a{color:var(--gold2);text-decoration:none}img,video{max-width:100%;display:block}
+:is(p,li,small) a:not(.btn){padding:1px 6px;margin:0 -2px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:rgba(243,213,140,.1);transition:background .2s,text-shadow .2s}
+:is(p,li,small) a:not(.btn):hover,:is(p,li,small) a:not(.btn):focus-visible{background:rgba(243,213,140,.2);text-shadow:0 0 14px rgba(243,213,140,.5)}
 .band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1.2 var(--text);letter-spacing:.02em;text-decoration:none;cursor:pointer;border:1.5px solid var(--gold);background:var(--gold);color:#17120a}
@@ -237,7 +239,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .add[aria-pressed=true]{background:var(--gold);color:#17120a}
 #signature .more{margin-top:16px}
 #toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;width:min(92vw,460px);padding:14px 16px;border-radius:14px;background:var(--ink);color:#17120a;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.5);animation:fade .25s ease both}
-#toast a{color:#6b4a0e;margin-left:4px}
+#toast a{color:#6b4a0e;margin-left:4px;padding:1px 6px;border-radius:6px;background:rgba(107,74,14,.12)}
 </style>
 <section class="band" id="signature"><div class="wrap">
   <h2>Signature songs</h2>
@@ -306,7 +308,8 @@ select.t{appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xml
 .x:hover{color:var(--ink);border-color:var(--gold)}
 .btn.sm{min-height:44px;font-size:15px;margin-top:4px}
 @media(max-width:600px){.song{grid-template-columns:minmax(0,1fr) 44px;padding-bottom:12px;border-bottom:1px solid var(--line)}.song .s-title{grid-column:1/-1}}
-button.link{background:none;border:0;color:var(--mute);font:500 15px var(--text);text-decoration:underline;cursor:pointer;min-height:44px}
+button.link{background:rgba(243,213,140,.07);border:0;border-radius:999px;padding:0 16px;color:var(--mute);font:500 15px var(--text);cursor:pointer;min-height:44px;transition:background .2s,color .2s}
+button.link:hover{background:rgba(243,213,140,.16);color:var(--ink)}
 </style>
 <section class="band" id="book"><div class="wrap">
   <h2>Request a quote</h2>
