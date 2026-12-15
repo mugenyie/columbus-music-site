@@ -14,6 +14,7 @@ Live site: https://columbusmusic.pages.dev
 | `logo.jpg` | Logo used in the header and footer |
 | `og.jpg` | Preview image shown when the link is shared on WhatsApp, Facebook etc. |
 | `favicon-32.png`, `apple-touch-icon.png` | Browser tab and phone home-screen icons |
+| `fonts/` | Manrope (headings) and Inter (text), served from the site itself for speed |
 | `_headers` | Cloudflare caching and security headers |
 | `robots.txt` | Lets search engines index the site |
 
