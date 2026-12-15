@@ -9,8 +9,8 @@ Live site: https://columbusmusic.pages.dev
 | File | What it is |
 |---|---|
 | `index.html` | The whole site: layout, styles, packages, signature songs and booking form |
-| `reveal.mp4` | Logo reveal intro at the top of the page |
-| `reveal.jpg` | Still of the finished logo, shown when a phone blocks autoplay |
+| `intro-v3.mp4` | Logo reveal intro at the top of the page (rename it, e.g. to `intro-v4.mp4`, whenever you replace it, so phones fetch the new one) |
+| `intro-v3.jpg` | Still of the finished logo, shown when a phone blocks autoplay |
 | `logo.jpg` | Logo used in the header and footer |
 | `og.jpg` | Preview image shown when the link is shared on WhatsApp, Facebook etc. |
 | `favicon-32.png`, `apple-touch-icon.png` | Browser tab and phone home-screen icons |
