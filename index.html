@@ -250,6 +250,9 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .add{flex:none;min-height:44px;min-width:84px;padding:0 14px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);font:600 15px/1.2 var(--text);cursor:pointer}
 .add[aria-pressed=true]{background:var(--gold);color:#17120a}
 #signature .more{margin-top:16px}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:8;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,213,140,.28);background:radial-gradient(circle at 32% 28%,rgba(243,213,140,.14),rgba(11,10,8,.85) 72%);color:rgba(243,213,140,.85);box-shadow:0 0 0 6px rgba(220,170,72,.05),0 8px 24px rgba(0,0,0,.45);cursor:pointer;animation:fade .3s ease both;transition:color .2s,border-color .2s}
+.totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.totop:hover{color:var(--gold2);border-color:rgba(243,213,140,.5)}
 #toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;width:min(92vw,460px);padding:14px 16px;border-radius:14px;background:var(--ink);color:#17120a;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.5);animation:fade .25s ease both}
 #toast a{color:#6b4a0e;margin-left:4px;padding:1px 6px;border-radius:6px;background:rgba(107,74,14,.12)}
 </style>
@@ -266,6 +269,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
   <div class="trks" id="trks"></div>
   <button class="btn ghost sm more" type="button" id="trkMore" hidden>Show all songs</button>
 </div></section>
+<button type="button" class="totop" id="toTop" aria-label="Back to top" title="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>
 <div id="toast" role="status" hidden></div>
 <div class="ccp" id="ccPanel" role="dialog" aria-modal="true" aria-label="Choose country code" hidden>
   <div class="ccp-in">
@@ -778,6 +782,19 @@ footer p{margin:4px 0}
     if (d.startsWith(code) && d.length > code.length + 6) d = d.slice(code.length);
     return '+' + code + ' ' + d.replace(/^0+/, '');
   };
+
+
+  // back to top: appears once the visitor has scrolled past the intro
+  const toTop = $('toTop');
+  let topTick = false;
+  const syncTop = () => { topTick = false; toTop.hidden = window.scrollY < window.innerHeight * 0.9; };
+  window.addEventListener('scroll', () => { if (!topTick) { topTick = true; requestAnimationFrame(syncTop); } }, { passive: true });
+  toTop.addEventListener('click', () => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    document.querySelector('header .brand').focus({ preventScroll: true });
+  });
+  syncTop();
 
   // signature songs catalogue
   const TRACKS = [

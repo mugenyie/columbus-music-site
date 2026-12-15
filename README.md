@@ -39,3 +39,23 @@ Cloudflare Pages settings:
 ## Custom domain (later)
 
 In Cloudflare: Workers & Pages → the `columbusmusic` project → Custom domains → Set up a custom domain. After the domain is live, replace `https://columbusmusic.pages.dev` in the `<head>` of `index.html` (canonical and `og:` tags) with the new address.
+
+## Tests
+
+`tests/` holds about 100 automated checks that open the site in a real browser (Chromium) and confirm the details that must always work:
+
+- **Intro:** autoplays muted on phones; shows the finished logo with a play button when a phone blocks autoplay; replay button at the end; the video file stays iPhone-safe and under 500 KB.
+- **Layout:** no sideways scrolling from small phones (320px) to desktop and phones held sideways; header on one line; nothing smaller than 13px; buttons big enough to tap; no underlined links; gold scrollbars; back-to-top button.
+- **Booking form:** each package shows only its own questions; party theme follows the event type; hidden answers aren't sent; the WhatsApp and email messages are complete and go to the right number and address; unfinished requests are remembered.
+- **Songs and phone:** the 18 signature songs, filters and Add buttons; country search ("uk", "+44", "dubai"...); numbers sent in international format.
+- **Search and content:** title, description, link previews, Google business details, sitemap, Search Console tag; no "introduction" or highlight-video wording; music style list.
+
+They run automatically on GitHub after every change (Actions tab). To run them on a computer:
+
+```
+pip install -r tests/requirements.txt
+python -m playwright install chromium
+pytest tests
+```
+
+To check the live site instead of the files here: `BASE_URL=https://columbusmusic.pages.dev pytest tests`.
