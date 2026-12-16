@@ -53,14 +53,28 @@ def test_blocked_autoplay_shows_logo_and_starts_on_first_tap(open_page):
     assert _state(page)["paused"]
     assert shown(page, "#replay") and page.get_attribute("#replay", "aria-label") == "Play intro"
     assert page.evaluate("vid.poster").endswith(".jpg"), "the finished logo should show instead of a blank box"
+    assert shown(page, "#introStill") and "rev" in page.get_attribute("#introStill", "class"), \
+        "the finished logo should animate in when the video can't autoplay"
+    assert shown(page, "#introSweep"), "the gold light sweep should play over the logo"
+    page.wait_for_timeout(1000)
+    assert page.evaluate("getComputedStyle(document.getElementById('introStill')).opacity") == "1"
     page.tap("h1")
     page.wait_for_timeout(800)
     s = _state(page)
     assert not s["paused"] and s["t"] > 0
+    assert not shown(page, "#introStill") and not shown(page, "#introSweep"), "the logo reveal should give way to the video"
 
 
 def test_reduce_motion_shows_still_logo(open_page):
     page = open_page(reduced_motion="reduce")
     page.wait_for_timeout(1000)
     assert _state(page)["paused"]
-    assert shown(page, "#replay")
+    assert shown(page, "#replay") and shown(page, "#introStill")
+    assert page.evaluate("getComputedStyle(document.getElementById('introStill')).animationName") == "none", \
+        "no animation for people who turned on Reduce Motion"
+
+
+def test_no_logo_overlay_when_the_video_autoplays(open_page):
+    page = open_page()
+    page.wait_for_timeout(1500)
+    assert not shown(page, "#introStill") and not shown(page, "#introSweep")

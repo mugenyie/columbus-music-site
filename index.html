@@ -161,6 +161,13 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .hero small{display:block;margin-top:18px;color:var(--mute);font-size:14px}
 .reel{position:relative;cursor:pointer;margin-right:calc(-1*max(5vw,16px))}
 .reel video{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg)}
+.reel{overflow:hidden}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .35s ease}
+.still.rev{animation:stillIn 1.8s cubic-bezier(.2,.7,.2,1) both}.still.out{opacity:0}
+@keyframes stillIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.sweep{position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;background:linear-gradient(100deg,rgba(247,224,163,0) 0%,rgba(247,224,163,.2) 50%,rgba(247,224,163,0) 100%);transform:translateX(-130%) skewX(-14deg)}
+.sweep.go{animation:sweep 1.5s ease-in-out .8s both}
+@keyframes sweep{from{transform:translateX(-130%) skewX(-14deg)}to{transform:translateX(330%) skewX(-14deg)}}
 .reel video::-webkit-media-controls,.reel video::-webkit-media-controls-start-playback-button,.reel video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
 .replay{position:absolute;right:5%;bottom:6%;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,213,140,.28);background:radial-gradient(circle at 32% 28%,rgba(243,213,140,.14),rgba(11,10,8,.42) 72%);color:rgba(243,213,140,.78);box-shadow:0 0 0 6px rgba(220,170,72,.06),0 0 0 12px rgba(220,170,72,.03),inset 0 1px 0 rgba(255,255,255,.08);cursor:pointer;opacity:.9;animation:fade .6s ease both;transition:opacity .2s ease,color .2s ease,border-color .2s ease}
 .replay svg{width:18px;height:18px;margin-left:2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
@@ -183,6 +190,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
   </div>
   <div class="reel" id="reel">
     <video id="vid" src="media/intro-v3.mp4" muted playsinline autoplay preload="auto" aria-label="Columbus Music logo animation"></video>
+    <img class="still" id="introStill" alt="" aria-hidden="true" hidden><span class="sweep" id="introSweep" aria-hidden="true" hidden></span>
     <button class="replay" type="button" id="replay" data-mode="replay" aria-label="Replay intro" title="Replay intro" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.2v13.6L18.5 12z"/></svg></button>
   </div>
 </div></section>
@@ -601,7 +609,19 @@ footer p{margin:4px 0}
   // video: replay on tap, respect reduced motion
   const vid = $('vid'), rp = $('replay');
   const mode = m => { rp.dataset.mode = m; const l = m === 'play' ? 'Play intro' : 'Replay intro'; rp.setAttribute('aria-label', l); rp.title = l; };
-  const still = () => { vid.poster = 'media/intro-v3.jpg'; mode('play'); rp.hidden = false; };
+  const stillImg = $('introStill'), sweep = $('introSweep');
+  // When the phone blocks autoplay (e.g. iPhone Low Power Mode), reveal the finished logo instead.
+  const still = () => {
+    vid.poster = 'media/intro-v3.jpg'; mode('play'); rp.hidden = false;
+    if (!stillImg.hidden) return;
+    stillImg.src = 'media/intro-v3.jpg'; stillImg.classList.remove('out'); stillImg.hidden = false; stillImg.classList.add('rev');
+    sweep.hidden = false; sweep.classList.add('go');
+  };
+  const hideStill = () => {
+    if (stillImg.hidden) return;
+    stillImg.classList.add('out'); sweep.hidden = true;
+    setTimeout(() => { stillImg.hidden = true; stillImg.classList.remove('rev', 'out'); }, 400);
+  };
   const playIntro = () => {
     rp.hidden = true; vid.currentTime = 0;
     const p = vid.play(); if (p) p.catch(() => still());
@@ -611,7 +631,7 @@ footer p{margin:4px 0}
   vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.setAttribute('webkit-playsinline', '');
   let started = false;
   const hasStarted = () => started || !vid.paused || vid.ended || vid.currentTime > 0;
-  vid.addEventListener('playing', () => { started = true; rp.hidden = true; });
+  vid.addEventListener('playing', () => { started = true; rp.hidden = true; hideStill(); });
   const autoStart = () => { if (hasStarted()) return; const p = vid.play(); if (p) p.catch(() => still()); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); still(); }
   else {
